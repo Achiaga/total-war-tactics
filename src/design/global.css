@@ -163,11 +163,13 @@ a:hover { color: var(--color-text-primary); }
 }
 
 .section-card .card-img img {
-  transition: transform 380ms ease-out;
+  filter: saturate(0.25);
+  transition: transform 380ms ease-out, filter 300ms ease-out;
 }
 
 .section-card:hover .card-img img {
   transform: scale(1.07);
+  filter: saturate(0.45);
 }
 
 /* ── Responsive ──────────────────────────────────────────────────────────── */
