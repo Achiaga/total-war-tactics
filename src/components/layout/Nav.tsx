@@ -54,7 +54,7 @@ export default function Nav() {
   return (
     <header
       style={{
-        background: "var(--color-surface)",
+        background: "black",
         borderBottom: "1px solid var(--color-border)",
         position: "sticky",
         top: 0,
@@ -62,14 +62,14 @@ export default function Nav() {
       }}
     >
       <div
+        className="nav-inner"
         style={{
           maxWidth: 1100,
           margin: "0 auto",
-          padding: "0 24px",
+          padding: "6px 24px",
           display: "flex",
           alignItems: "center",
-          gap: 32,
-          height: 56,
+          gap: "clamp(32px, 8vw, 120px)",
         }}
       >
         <Link
@@ -84,27 +84,35 @@ export default function Nav() {
             color: "var(--color-accent)",
             textDecoration: "none",
             flexShrink: 0,
+            fontFamily: "var(--font-heading)",
           }}
         >
           <img
             src="/icons/01_laurel_knight.png"
             alt=""
             aria-hidden="true"
-            style={{ width: 28, height: 28, objectFit: "contain" }}
+            className="nav-logo-icon"
+            style={{ width: 64, height: 64, objectFit: "contain" }}
           />
-          <div className="flex flex-col justify-center items-center">
-            <div className="flex justify-center items-center uppercase">
+          <div className="nav-logo-text flex flex-col justify-center items-center gap-y-1">
+            <div className="flex justify-center items-center uppercase text-[#cccccc] leading-none">
               Total War
             </div>
-            <div>TACTICS</div>
+            <div
+              className="leading-none"
+              style={{ color: "var(--color-attack)" }}
+            >
+              TACTICS
+            </div>
           </div>
         </Link>
 
-        <nav style={{ display: "flex", gap: 4, flex: 1, alignItems: "center" }}>
+        <nav style={{ display: "flex", gap: 4, alignItems: "center" }}>
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
               to={link.to}
+              className="nav-link"
               style={navLinkStyle(isActive(link))}
             >
               {link.label}
@@ -115,6 +123,7 @@ export default function Nav() {
             <span
               key={item.label}
               title="Coming soon"
+              className="nav-link nav-coming-soon"
               style={{
                 ...navLinkStyle(false),
                 opacity: 0.35,

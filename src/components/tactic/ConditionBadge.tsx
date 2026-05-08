@@ -19,7 +19,6 @@ export default function ConditionBadge({ label, type }: ConditionBadgeProps) {
         background: bg,
         color: text,
         padding: '3px 10px',
-        borderRadius: 4,
         fontSize: 12,
         fontWeight: 500,
         display: 'inline-block',

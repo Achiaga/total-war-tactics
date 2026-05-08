@@ -54,3 +54,169 @@ a:hover { color: var(--color-text-primary); }
   display: flex;
   flex-direction: column;
 }
+
+/* ── Worn / battle-worn buttons ─────────────────────────────────────────── */
+
+.btn-worn {
+  display: inline-block;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  font-family: var(--font-body);
+  transition: transform 150ms ease-out, box-shadow 150ms ease-out, filter 150ms ease-out;
+}
+
+.btn-worn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0, 0, 0, 0.07),
+    rgba(0, 0, 0, 0.07) 2px,
+    transparent 2px,
+    transparent 6px
+  );
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-worn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 72% 78%, rgba(0, 0, 0, 0.2), transparent 50%);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.btn-worn:hover {
+  transform: rotate(0.2deg) translateY(-1px);
+  filter: contrast(1.05) brightness(0.97);
+}
+
+.btn-worn:active {
+  transform: translateY(2px);
+}
+
+/* Primary — deep crimson */
+.btn-worn-primary {
+  color: #e8d0d0;
+  background: #7a2424;
+  border: 1px solid #c4943a;
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    2px 3px 0 rgba(0, 0, 0, 0.5);
+  transform: rotate(-0.3deg);
+}
+
+.btn-worn-primary:hover {
+  box-shadow:
+    inset 0 0 10px rgba(0, 0, 0, 0.4),
+    3px 4px 0 rgba(0, 0, 0, 0.55);
+}
+
+.btn-worn-primary:active {
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* Secondary — aged dark parchment */
+.btn-worn-secondary {
+  color: var(--color-text-primary);
+  background: #2a2418;
+  border: 2px solid #4a4030;
+  box-shadow:
+    inset 0 0 6px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    2px 3px 0 rgba(0, 0, 0, 0.4);
+  transform: rotate(0.2deg);
+}
+
+.btn-worn-secondary:hover {
+  box-shadow:
+    inset 0 0 8px rgba(0, 0, 0, 0.3),
+    3px 4px 0 rgba(0, 0, 0, 0.45);
+}
+
+.btn-worn-secondary:active {
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ── Section cards (homepage) ────────────────────────────────────────────── */
+
+.section-card {
+  overflow: hidden;
+  transition: border-color 150ms ease-out, transform 180ms ease-out, box-shadow 180ms ease-out !important;
+}
+
+.section-card:hover {
+  border-color: var(--color-border-strong) !important;
+  transform: translateY(-4px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.section-card .card-img img {
+  transition: transform 380ms ease-out;
+}
+
+.section-card:hover .card-img img {
+  transform: scale(1.07);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────────────── */
+
+@media (max-width: 640px) {
+  .hero-section {
+    padding: 72px 20px !important;
+  }
+
+  .section-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 2px !important;
+  }
+
+  .featured-tactic-card {
+    grid-template-columns: 1fr !important;
+  }
+
+  .featured-diagram-col {
+    display: none !important;
+  }
+
+  /* Nav */
+  .nav-inner {
+    gap: 8px !important;
+    padding: 4px 16px !important;
+  }
+
+  .nav-logo-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+
+  .nav-logo-text {
+    display: none !important;
+  }
+
+  .nav-coming-soon {
+    display: none !important;
+  }
+
+  .nav-link {
+    padding: 6px 5px !important;
+    font-size: 12px !important;
+  }
+
+  /* Diagrams */
+  .tactic-diagram {
+    max-width: 340px;
+    margin: 0 auto;
+  }
+}

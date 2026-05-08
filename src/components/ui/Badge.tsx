@@ -34,7 +34,6 @@ export default function Badge({ category }: BadgeProps) {
         background: bg,
         color: text,
         padding: '2px 8px',
-        borderRadius: 4,
         fontSize: 11,
         fontWeight: 500,
         letterSpacing: '0.08em',

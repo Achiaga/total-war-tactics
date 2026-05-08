@@ -8,60 +8,90 @@ const SECTIONS = [
     label: "Attack",
     desc: "Aggressive tactics to break enemy lines",
     icon: "/icons/05_crossed_swords.png",
+    image: "/cards/attack.png",
+    titleColor: "#972d2d",
+    imgBg: "#3d1515",
   },
   {
     to: "/tricky-attack",
     label: "Tricky Attacks",
     desc: "Feints, retreats, and psychological tricks",
     icon: "/icons/04_flower_mon.png",
+    image: "/cards/attack.png",
+    titleColor: "#972d2d",
+    imgBg: "#3d1515",
   },
   {
     to: "/defence",
     label: "Defence",
     desc: "Hold ground and punish overextension",
     icon: "/icons/06_shield.png",
+    image: "/cards/attack.png",
+    titleColor: "#518e69",
+    imgBg: "#162a1e",
   },
   {
     to: "/ambush",
     label: "Ambush",
     desc: "Strike from concealment and surprise",
     icon: "/icons/07_crossbow.png",
+    image: "/cards/attack.png",
+    titleColor: "#c0a840",
+    imgBg: "#252110",
   },
   {
     to: "/elite-combo",
     label: "Elite Combos",
     desc: "Advanced combinations for experienced commanders",
     icon: "/icons/09_three_soldiers.png",
+    image: "/cards/attack.png",
+    titleColor: "#a080e0",
+    imgBg: "#1e1830",
   },
   {
     to: "/pivot",
     label: "Pivot Tactics",
     desc: "Adapt and recover when plans fall apart",
     icon: null,
+    image: "/cards/attack.png",
+    titleColor: "#9a9080",
+    imgBg: "#1e1c18",
   },
   {
     to: "/protect",
     label: "Protect",
     desc: "Keep vulnerable units alive and effective",
     icon: "/icons/06_shield.png",
+    image: "/cards/attack.png",
+    titleColor: "#518e69",
+    imgBg: "#162a1e",
   },
   {
     to: "/gap-opening",
     label: "Gap Opening",
     desc: "Punch holes in enemy formations for exploitation",
     icon: null,
+    image: "/cards/attack.png",
+    titleColor: "#972d2d",
+    imgBg: "#3d1515",
   },
   {
     to: "/battles",
     label: "Historical Battles",
     desc: "Famous Sengoku engagements broken down",
     icon: "/icons/08_military_scroll.png",
+    image: "/cards/attack.png",
+    titleColor: "#c09070",
+    imgBg: "#1e1510",
   },
   {
     to: "/units",
     label: "Unit Matchups",
     desc: "Rock-paper-scissors reference for unit types",
     icon: null,
+    image: "/cards/attack.png",
+    titleColor: "#9a9080",
+    imgBg: "#1e1c18",
   },
 ];
 
@@ -75,6 +105,7 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <div
+        className="hero-section"
         style={{
           position: "relative",
           padding: "172px 24px",
@@ -127,9 +158,9 @@ export default function HomePage() {
               color: "var(--color-text-primary)",
             }}
           >
-            Command your army.
+            PLAN TODAY.
             <br />
-            Master the battlefield.
+            CONQUER TOMORROW.
           </h1>
           <p
             style={{
@@ -140,37 +171,14 @@ export default function HomePage() {
               marginBottom: 32,
             }}
           >
-            Visual tactical diagrams, step-by-step breakdowns, and historical
-            battle analysis. Not a wiki — a commander's handbook.
+            Learn, master and dominate the art of war in Total War. Tactics,
+            formations and strategies from history's greatest battles.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link
-              to="/attack"
-              style={{
-                padding: "12px 24px",
-                background: "var(--color-attack)",
-                color: "#e8e0d0",
-                borderRadius: 6,
-                fontWeight: 600,
-                fontSize: 14,
-                textDecoration: "none",
-              }}
-            >
-              Browse tactics
+            <Link to="/attack" className="btn-worn btn-worn-primary">
+              {`EXPLORE TACTICS →`}
             </Link>
-            <Link
-              to="/battles"
-              style={{
-                padding: "12px 24px",
-                background: "var(--color-surface-raised)",
-                color: "var(--color-text-primary)",
-                borderRadius: 6,
-                fontWeight: 600,
-                fontSize: 14,
-                textDecoration: "none",
-                border: "1px solid var(--color-border)",
-              }}
-            >
+            <Link to="/battles" className="btn-worn btn-worn-secondary">
               Historical battles
             </Link>
           </div>
@@ -179,22 +187,45 @@ export default function HomePage() {
 
       {/* Section grid */}
       <div style={{ ...W, padding: "56px 24px" }}>
-        <h2
-          style={{
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: "0.12em",
-            textTransform: "uppercase",
-            color: "var(--color-text-secondary)",
-            marginBottom: 20,
-          }}
-        >
-          Sections
-        </h2>
         <div
           style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 2,
+            marginBottom: 42,
+          }}
+        >
+          <h2
+            style={{
+              fontSize: 28,
+              fontWeight: 600,
+              letterSpacing: "0.12em",
+              textTransform: "uppercase",
+              color: "var(--color-text-primary)",
+            }}
+          >
+            LEARN. ADAPT. OVERCOME.
+          </h2>
+          <p
+            style={{
+              fontSize: 12,
+              color: "var(--color-text-secondary)",
+              lineHeight: 1.7,
+              maxWidth: 540,
+              textAlign: "center",
+            }}
+          >
+            Explore in-depth tactics and strategies to outmaneuver your enemy on
+            any battlefield.
+          </p>
+        </div>
+        <div
+          className="section-grid"
+          style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(200px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
             gap: 12,
           }}
         >
@@ -202,48 +233,103 @@ export default function HomePage() {
             <Link
               key={s.to}
               to={s.to}
+              className="section-card"
               style={{
-                display: "block",
-                padding: "16px 18px",
-                background: "var(--color-surface)",
+                display: "flex",
+                flexDirection: "column",
+                position: "relative",
+                background: "black",
                 border: "1px solid var(--color-border)",
-                borderRadius: 8,
                 textDecoration: "none",
-                transition: "border-color 150ms",
               }}
             >
+              <div
+                className="card-img"
+                style={{
+                  aspectRatio: "1 / 1",
+                  background: s.imgBg,
+                }}
+              >
+                {s.image && (
+                  <img
+                    src={s.image}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      objectFit: "cover",
+                    }}
+                  />
+                )}
+              </div>
               {s.icon && (
-                <img
-                  src={s.icon}
-                  alt=""
-                  aria-hidden="true"
+                <div
                   style={{
-                    width: 32,
-                    height: 32,
-                    objectFit: "contain",
-                    marginBottom: 10,
-                    opacity: 0.85,
+                    position: "absolute",
+                    top: "50%",
+                    left: "50%",
+                    transform: "translate(-50%, -50%)",
+                    zIndex: 2,
+                    width: 85,
+                    height: 85,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    borderRadius: "50%",
+                    overflow: "hidden",
                   }}
-                />
+                >
+                  <img
+                    src={s.icon}
+                    alt=""
+                    aria-hidden="true"
+                    style={{
+                      width: 85,
+                      height: 85,
+                      objectFit: "contain",
+                      background: "black",
+                    }}
+                  />
+                </div>
               )}
               <div
                 style={{
-                  fontSize: 14,
-                  fontWeight: 600,
-                  color: "var(--color-text-primary)",
-                  marginBottom: 4,
+                  aspectRatio: "1 / 1",
+                  display: "flex",
+                  flexDirection: "column",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  padding: "16px 16px 20px",
+                  gap: 8,
                 }}
+                className="mt-18 sm:mt-0"
               >
-                {s.label}
-              </div>
-              <div
-                style={{
-                  fontSize: 12,
-                  color: "var(--color-text-secondary)",
-                  lineHeight: 1.5,
-                }}
-              >
-                {s.desc}
+                <div
+                  style={{
+                    fontSize: 24,
+                    fontWeight: 700,
+                    color: s.titleColor,
+                    marginBottom: 6,
+                    letterSpacing: "0.04em",
+                    fontFamily: "var(--font-heading)",
+                    textAlign: "center",
+                    lineHeight: 1,
+                  }}
+                >
+                  {s.label}
+                </div>
+                <div
+                  style={{
+                    fontSize: 14,
+                    color: "var(--color-text-secondary)",
+                    opacity: 0.65,
+                    lineHeight: 1.5,
+                    textAlign: "center",
+                  }}
+                >
+                  {s.desc}
+                </div>
               </div>
             </Link>
           ))}
@@ -252,7 +338,7 @@ export default function HomePage() {
 
       {/* Featured tactic */}
       {featured && (
-        <div style={{ ...W, padding: "0 24px 56px" }}>
+        <div style={{ ...W, padding: "24px 56px", marginBottom: 56 }}>
           <h2
             style={{
               fontSize: 11,

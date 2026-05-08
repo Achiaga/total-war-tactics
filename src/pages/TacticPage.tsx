@@ -61,7 +61,7 @@ export default function TacticPage() {
         </div>
 
         {/* Diagram */}
-        <div style={{ marginBottom: 48, borderRadius: 8, overflow: 'hidden', border: '1px solid var(--color-border)' }}>
+        <div className="tactic-diagram" style={{ marginBottom: 48, overflow: 'hidden', border: '1px solid var(--color-border)', background: 'white' }}>
           <DiagramRenderer config={tactic.diagram} interactive title={tactic.title} description={tactic.subtitle} />
         </div>
 

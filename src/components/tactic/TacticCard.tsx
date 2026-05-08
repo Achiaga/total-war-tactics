@@ -35,11 +35,10 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
           alignItems: 'center',
           padding: '10px 14px',
           background: 'var(--color-surface)',
-          borderRadius: 6,
           border: '1px solid var(--color-border)',
+          borderLeft: `3px solid ${borderColor}`,
           textDecoration: 'none',
           transition: 'border-color 150ms ease-out',
-          borderLeft: `3px solid ${borderColor}`,
         }}
       >
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -59,12 +58,11 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
     return (
       <Link
         to={`/tactic/${tactic.id}`}
+        className="featured-tactic-card"
         style={{
           display: 'grid',
           gridTemplateColumns: '1fr 340px',
-          gap: 0,
           background: 'var(--color-surface)',
-          borderRadius: 8,
           border: '1px solid var(--color-border)',
           textDecoration: 'none',
           overflow: 'hidden',
@@ -81,7 +79,7 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
           <p style={{ fontSize: 14, color: 'var(--color-text-secondary)', marginBottom: 16, lineHeight: 1.6 }}>{tactic.subtitle}</p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {tactic.whenToUse.slice(0, 3).map((tag) => (
-              <span key={tag} style={{ background: 'var(--color-surface-raised)', color: 'var(--color-text-secondary)', padding: '2px 8px', borderRadius: 4, fontSize: 12 }}>
+              <span key={tag} style={{ background: 'var(--color-surface-raised)', color: 'var(--color-text-secondary)', padding: '2px 8px', fontSize: 12 }}>
                 {tag}
               </span>
             ))}
@@ -90,14 +88,13 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
             View tactic →
           </div>
         </div>
-        <div style={{ background: '#1a1610', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12 }}>
+        <div className="featured-diagram-col" style={{ background: '#1a1610', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 12 }}>
           <DiagramRenderer config={tactic.diagram} title={tactic.title} />
         </div>
       </Link>
     )
   }
 
-  // grid (default)
   return (
     <Link
       to={`/tactic/${tactic.id}`}
@@ -105,12 +102,11 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
         display: 'flex',
         flexDirection: 'column',
         background: 'var(--color-surface)',
-        borderRadius: 8,
         border: '1px solid var(--color-border)',
+        borderLeft: `4px solid ${borderColor}`,
         textDecoration: 'none',
         overflow: 'hidden',
         transition: 'border-color 150ms ease-out',
-        borderLeft: `4px solid ${borderColor}`,
       }}
     >
       <div style={{ padding: 18, flex: 1 }}>
@@ -123,7 +119,7 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
         <p style={{ fontSize: 13, color: 'var(--color-text-secondary)', marginBottom: 12, lineHeight: 1.5 }}>{tactic.subtitle}</p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5 }}>
           {tactic.whenToUse.slice(0, 3).map((tag) => (
-            <span key={tag} style={{ background: 'var(--color-surface-raised)', color: 'var(--color-text-secondary)', padding: '2px 7px', borderRadius: 3, fontSize: 11 }}>
+            <span key={tag} style={{ background: 'var(--color-surface-raised)', color: 'var(--color-text-secondary)', padding: '2px 7px', fontSize: 11 }}>
               {tag}
             </span>
           ))}

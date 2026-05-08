@@ -7,7 +7,7 @@ export default function UnitMatchupPage() {
       <p style={{ fontSize: 15, color: 'var(--color-text-secondary)', lineHeight: 1.7, maxWidth: 600, marginBottom: 40 }}>
         The rock-paper-scissors of Shogun 2. Know which units win against which before you deploy.
       </p>
-      <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--color-text-tertiary)', border: '1px dashed var(--color-border)', borderRadius: 8 }}>
+      <div style={{ padding: '60px 0', textAlign: 'center', color: 'var(--color-text-tertiary)', border: '1px dashed var(--color-border)', }}>
         Unit matchup matrix coming in Phase 2.
       </div>
     </div>

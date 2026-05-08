@@ -48,7 +48,6 @@ export default function UnitSquare({ unit, highlighted, dimmed, interactive, onC
         y={unit.y}
         width={unit.width}
         height={unit.height}
-        rx={3}
         fill={baseColor}
         fillOpacity={0.85}
       />
@@ -60,7 +59,6 @@ export default function UnitSquare({ unit, highlighted, dimmed, interactive, onC
           y={unit.y - 2}
           width={unit.width + 4}
           height={unit.height + 4}
-          rx={5}
           fill="none"
           stroke="#c4943a"
           strokeWidth={2.5}

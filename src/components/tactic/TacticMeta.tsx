@@ -72,7 +72,7 @@ export default function TacticMeta({ tactic }: TacticMetaProps) {
           <SectionTitle>Good against</SectionTitle>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
             {tactic.goodAgainst.map((g) => (
-              <span key={g} style={{ background: '#162a1e', color: '#70c090', padding: '3px 10px', borderRadius: 4, fontSize: 12, fontWeight: 500 }}>{g}</span>
+              <span key={g} style={{ background: '#162a1e', color: '#70c090', padding: '3px 10px', fontSize: 12, fontWeight: 500 }}>{g}</span>
             ))}
           </div>
         </div>

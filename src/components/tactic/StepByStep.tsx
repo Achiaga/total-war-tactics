@@ -14,8 +14,7 @@ export default function StepByStep({ steps, diagramConfig }: StepByStepProps) {
   return (
     <div style={{ display: 'grid', gap: 24 }}>
 
-      {/* Diagram with step highlights */}
-      <div style={{ borderRadius: 8, overflow: 'hidden', border: '1px solid var(--color-border)' }}>
+      <div className="tactic-diagram" style={{ overflow: 'hidden', border: '1px solid var(--color-border)', background: 'white' }}>
         <DiagramRenderer
           config={diagramConfig}
           highlightUnits={step.diagramHighlight}
@@ -23,47 +22,37 @@ export default function StepByStep({ steps, diagramConfig }: StepByStepProps) {
         />
       </div>
 
-      {/* Step content */}
-      <div style={{ background: 'var(--color-surface)', borderRadius: 8, padding: 24, border: '1px solid var(--color-border)' }}>
+      <div style={{ background: 'var(--color-surface)', padding: 24, border: '1px solid var(--color-border)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
           <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-secondary)' }}>
             Step {step.number} of {steps.length}
           </span>
           <div style={{ display: 'flex', gap: 8 }}>
-            <button
-              onClick={() => setCurrent((c) => Math.max(0, c - 1))}
-              disabled={current === 0}
-              style={btnStyle(current === 0)}
-            >
+            <button onClick={() => setCurrent((c) => Math.max(0, c - 1))} disabled={current === 0} style={btnStyle(current === 0)}>
               ← Previous
             </button>
-            <button
-              onClick={() => setCurrent((c) => Math.min(steps.length - 1, c + 1))}
-              disabled={current === steps.length - 1}
-              style={btnStyle(current === steps.length - 1)}
-            >
+            <button onClick={() => setCurrent((c) => Math.min(steps.length - 1, c + 1))} disabled={current === steps.length - 1} style={btnStyle(current === steps.length - 1)}>
               Next →
             </button>
           </div>
         </div>
 
-        {/* Step progress bar */}
-        <div style={{ height: 2, background: 'var(--color-border)', borderRadius: 1, marginBottom: 20 }}>
-          <div style={{ height: '100%', background: 'var(--color-accent)', borderRadius: 1, width: `${((current + 1) / steps.length) * 100}%`, transition: 'width 200ms ease' }} />
+        <div style={{ height: 2, background: 'var(--color-border)', marginBottom: 20 }}>
+          <div style={{ height: '100%', background: 'var(--color-accent)', width: `${((current + 1) / steps.length) * 100}%`, transition: 'width 200ms ease' }} />
         </div>
 
         <h3 style={{ fontSize: 18, fontWeight: 600, marginBottom: 10, color: 'var(--color-text-primary)' }}>{step.title}</h3>
         <p style={{ fontSize: 15, lineHeight: 1.7, color: 'var(--color-text-primary)', marginBottom: 16 }}>{step.description}</p>
 
         {step.warning && (
-          <div style={{ background: '#3d1515', border: '1px solid #8b3030', borderRadius: 6, padding: '12px 16px', marginBottom: 12 }}>
+          <div style={{ background: '#3d1515', border: '1px solid #8b3030', padding: '12px 16px', marginBottom: 12 }}>
             <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#e07070' }}>Warning — </span>
             <span style={{ fontSize: 14, color: '#e07070' }}>{step.warning}</span>
           </div>
         )}
 
         {step.tip && (
-          <div style={{ background: '#3d3010', border: '1px solid #6b5020', borderRadius: 6, padding: '12px 16px' }}>
+          <div style={{ background: '#3d3010', border: '1px solid #6b5020', padding: '12px 16px' }}>
             <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#c4943a' }}>Tip — </span>
             <span style={{ fontSize: 14, color: '#c4943a' }}>{step.tip}</span>
           </div>
@@ -77,7 +66,6 @@ export default function StepByStep({ steps, diagramConfig }: StepByStepProps) {
 function btnStyle(disabled: boolean): React.CSSProperties {
   return {
     padding: '6px 14px',
-    borderRadius: 4,
     fontSize: 13,
     fontWeight: 500,
     cursor: disabled ? 'not-allowed' : 'pointer',

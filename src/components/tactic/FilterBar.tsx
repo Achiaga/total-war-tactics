@@ -17,7 +17,9 @@ export default function FilterBar({ filters, active, onChange }: FilterBarProps)
 
   return (
     <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
-      <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', marginRight: 4 }}>Filter</span>
+      <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--color-text-secondary)', marginRight: 4 }}>
+        Filter
+      </span>
       {filters.map((f) => {
         const isActive = active.includes(f.value)
         return (
@@ -26,7 +28,6 @@ export default function FilterBar({ filters, active, onChange }: FilterBarProps)
             onClick={() => toggle(f.value)}
             style={{
               padding: '5px 12px',
-              borderRadius: 20,
               fontSize: 13,
               fontWeight: 500,
               cursor: 'pointer',
@@ -43,7 +44,7 @@ export default function FilterBar({ filters, active, onChange }: FilterBarProps)
       {active.length > 0 && (
         <button
           onClick={() => onChange([])}
-          style={{ padding: '5px 12px', borderRadius: 20, fontSize: 13, cursor: 'pointer', border: '1px solid var(--color-border)', background: 'transparent', color: 'var(--color-text-tertiary)' }}
+          style={{ padding: '5px 12px', fontSize: 13, cursor: 'pointer', border: '1px solid var(--color-border)', background: 'transparent', color: 'var(--color-text-tertiary)' }}
         >
           Clear
         </button>
