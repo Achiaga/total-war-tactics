@@ -379,7 +379,7 @@ export default function BattlePage() {
               {relatedTactics.map((t) => (
                 <Link
                   key={t.id}
-                  to={`/tactic/${t.id}`}
+                  to={`/tactics/${t.category}/${t.id}`}
                   style={{
                     display: 'flex',
                     gap: 12,

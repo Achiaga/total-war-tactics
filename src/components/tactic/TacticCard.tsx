@@ -28,7 +28,7 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
   if (variant === 'compact') {
     return (
       <Link
-        to={`/tactic/${tactic.id}`}
+        to={`/tactics/${tactic.category}/${tactic.id}`}
         style={{
           display: 'flex',
           gap: 12,
@@ -57,7 +57,7 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
   if (variant === 'featured') {
     return (
       <Link
-        to={`/tactic/${tactic.id}`}
+        to={`/tactics/${tactic.category}/${tactic.id}`}
         className="featured-tactic-card"
         style={{
           display: 'grid',
@@ -97,7 +97,7 @@ export default function TacticCard({ tactic, variant = 'grid' }: TacticCardProps
 
   return (
     <Link
-      to={`/tactic/${tactic.id}`}
+      to={`/tactics/${tactic.category}/${tactic.id}`}
       style={{
         display: 'flex',
         flexDirection: 'column',

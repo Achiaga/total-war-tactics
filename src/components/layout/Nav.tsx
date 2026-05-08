@@ -1,17 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 
-const TACTIC_PREFIXES = [
-  "/tactics",
-  "/attack",
-  "/tricky-attack",
-  "/defence",
-  "/ambush",
-  "/elite-combo",
-  "/pivot",
-  "/protect",
-  "/gap-opening",
-  "/tactic/",
-];
+const TACTIC_PREFIXES = ["/tactics"];
 
 const NAV_LINKS = [
   { to: "/", label: "Home", exact: true },

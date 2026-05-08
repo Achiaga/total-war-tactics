@@ -16,8 +16,8 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <HomePage /> },
       { path: 'tactics', element: <AllTacticsPage /> },
-      { path: ':category', element: <SectionPage /> },
-      { path: 'tactic/:id', element: <TacticPage /> },
+      { path: 'tactics/:category', element: <SectionPage /> },
+      { path: 'tactics/:category/:id', element: <TacticPage /> },
       { path: 'battles', element: <BattlesIndexPage /> },
       { path: 'battle/:id', element: <BattlePage /> },
       { path: 'basic-knowledge', element: <UnitMatchupPage /> },

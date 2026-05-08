@@ -5,6 +5,7 @@ import TacticCard from "../components/tactic/TacticCard";
 import FilterBar from "../components/tactic/FilterBar";
 import { useFilter } from "../hooks/useFilter";
 import { CATEGORY_ICONS } from "../lib/categoryIcons";
+import Breadcrumb from "../components/ui/Breadcrumb";
 
 const SECTION_META: Record<string, { title: string; description: string }> = {
   attack: {
@@ -76,6 +77,17 @@ export default function SectionPage() {
         minHeight: "80dvh",
       }}
     >
+      {/* Breadcrumb */}
+      <div style={{ marginBottom: 24 }}>
+        <Breadcrumb
+          crumbs={[
+            { label: "Home", to: "/" },
+            { label: "Tactics", to: "/tactics" },
+            { label: meta.title },
+          ]}
+        />
+      </div>
+
       {/* Header */}
       <div style={{ marginBottom: 32 }}>
         <div

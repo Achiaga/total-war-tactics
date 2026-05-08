@@ -55,9 +55,10 @@ export default function TacticPage() {
           <Breadcrumb
             crumbs={[
               { label: "Home", to: "/" },
+              { label: "Tactics", to: "/tactics" },
               {
                 label: CATEGORY_LABELS[tactic.category] ?? tactic.category,
-                to: `/${tactic.category}`,
+                to: `/tactics/${tactic.category}`,
               },
               { label: tactic.title },
             ]}

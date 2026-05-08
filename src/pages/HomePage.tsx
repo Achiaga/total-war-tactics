@@ -4,7 +4,7 @@ import TacticCard from "../components/tactic/TacticCard";
 
 const SECTIONS = [
   {
-    to: "/attack",
+    to: "/tactics/attack",
     label: "Attack",
     desc: "Aggressive tactics to break enemy lines",
     icon: "/icons/05_crossed_swords.png",
@@ -13,7 +13,7 @@ const SECTIONS = [
     imgBg: "#3d1515",
   },
   {
-    to: "/tricky-attack",
+    to: "/tactics/tricky-attack",
     label: "Tricky Attacks",
     desc: "Feints, retreats, and psychological tricks",
     icon: "/icons/04_flower_mon.png",
@@ -22,7 +22,7 @@ const SECTIONS = [
     imgBg: "#3d1515",
   },
   {
-    to: "/defence",
+    to: "/tactics/defence",
     label: "Defence",
     desc: "Hold ground and punish overextension",
     icon: "/icons/06_shield.png",
@@ -31,7 +31,7 @@ const SECTIONS = [
     imgBg: "#162a1e",
   },
   {
-    to: "/ambush",
+    to: "/tactics/ambush",
     label: "Ambush",
     desc: "Strike from concealment and surprise",
     icon: "/icons/07_crossbow.png",
@@ -40,7 +40,7 @@ const SECTIONS = [
     imgBg: "#252110",
   },
   {
-    to: "/elite-combo",
+    to: "/tactics/elite-combo",
     label: "Elite Combos",
     desc: "Advanced combinations for experienced commanders",
     icon: "/icons/09_three_soldiers.png",
@@ -49,7 +49,7 @@ const SECTIONS = [
     imgBg: "#1e1830",
   },
   {
-    to: "/pivot",
+    to: "/tactics/pivot",
     label: "Pivot Tactics",
     desc: "Adapt and recover when plans fall apart",
     icon: null,
@@ -58,7 +58,7 @@ const SECTIONS = [
     imgBg: "#1e1c18",
   },
   {
-    to: "/protect",
+    to: "/tactics/protect",
     label: "Protect",
     desc: "Keep vulnerable units alive and effective",
     icon: "/icons/06_shield.png",
@@ -67,7 +67,7 @@ const SECTIONS = [
     imgBg: "#162a1e",
   },
   {
-    to: "/gap-opening",
+    to: "/tactics/gap-opening",
     label: "Gap Opening",
     desc: "Punch holes in enemy formations for exploitation",
     icon: null,
@@ -175,7 +175,7 @@ export default function HomePage() {
             formations and strategies from history's greatest battles.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
-            <Link to="/attack" className="btn-worn btn-worn-primary">
+            <Link to="/tactics" className="btn-worn btn-worn-primary">
               {`EXPLORE TACTICS →`}
             </Link>
             <Link to="/battles" className="btn-worn btn-worn-secondary">

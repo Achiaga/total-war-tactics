@@ -107,7 +107,7 @@ export default function AllTacticsPage() {
                     />
                   )}
                   <Link
-                    to={`/${cat.id}`}
+                    to={`/tactics/${cat.id}`}
                     style={{
                       fontSize: 20,
                       fontWeight: 700,
