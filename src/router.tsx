@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom'
 import Layout from './components/layout/Layout'
 import HomePage from './pages/HomePage'
+import AllTacticsPage from './pages/AllTacticsPage'
 import SectionPage from './pages/SectionPage'
 import TacticPage from './pages/TacticPage'
 import BattlesIndexPage from './pages/BattlesIndexPage'
@@ -14,11 +15,12 @@ export const router = createBrowserRouter([
     element: <Layout />,
     children: [
       { index: true, element: <HomePage /> },
+      { path: 'tactics', element: <AllTacticsPage /> },
       { path: ':category', element: <SectionPage /> },
       { path: 'tactic/:id', element: <TacticPage /> },
       { path: 'battles', element: <BattlesIndexPage /> },
       { path: 'battle/:id', element: <BattlePage /> },
-      { path: 'units', element: <UnitMatchupPage /> },
+      { path: 'basic-knowledge', element: <UnitMatchupPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

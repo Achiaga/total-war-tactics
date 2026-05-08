@@ -7,5 +7,7 @@ export const CATEGORY_ICONS: Partial<Record<TacticCategory | 'historical', strin
   'protect':       '/icons/06_shield.png',
   'ambush':        '/icons/07_crossbow.png',
   'elite-combo':   '/icons/09_three_soldiers.png',
+  'pivot':         '/icons/03_clover_mon.png',
+  'gap-opening':   '/icons/05_crossed_swords.png',
   'historical':    '/icons/08_military_scroll.png',
 }

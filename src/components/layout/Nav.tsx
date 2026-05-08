@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 
 const TACTIC_PREFIXES = [
+  "/tactics",
   "/attack",
   "/tricky-attack",
   "/defence",
@@ -14,8 +15,8 @@ const TACTIC_PREFIXES = [
 
 const NAV_LINKS = [
   { to: "/", label: "Home", exact: true },
-  { to: "/attack", label: "Tactics", matchPrefixes: TACTIC_PREFIXES },
-  { to: "/units", label: "Basics", exact: false },
+  { to: "/tactics", label: "Tactics", matchPrefixes: TACTIC_PREFIXES },
+  { to: "/basic-knowledge", label: "Basics", exact: false },
   { to: "/battles", label: "Historical Battles", exact: false },
 ];
 
