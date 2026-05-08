@@ -1,0 +1,290 @@
+import type { Tactic } from '../types'
+
+const hammerAndAnvil: Tactic = {
+  id: 'hammer-and-anvil',
+  title: 'Hammer and Anvil',
+  subtitle: 'Pin the front, crush the rear',
+  category: 'attack',
+  difficulty: 1,
+  whenToUse: [
+    'open field with no chokepoints',
+    'you have 2+ cavalry units',
+    'enemy is advancing in a compact line',
+  ],
+  conditions: {
+    requires: [
+      'At least 2 cavalry units',
+      'Spear infantry to hold the front',
+      'Enough room to circle cavalry wide',
+    ],
+    ideal: [
+      'Enemy has no rear cavalry screen',
+      'Open flanks on at least one side',
+      'Your spear line outnumbers the enemy front',
+    ],
+    avoid: [
+      'Forests or rough terrain blocking the flanks',
+      'Enemy has dedicated flank cavalry',
+      'Your spear line is already outnumbered',
+    ],
+  },
+  strengths: [
+    'Devastating against compact infantry with no rear guard',
+    'Cavalry hits the fragile rear — archers, generals, artillery',
+    'Creates a rout cascade if the rear breaks first',
+    'Beginner-friendly — the principle is simple',
+  ],
+  weaknesses: [
+    'Cavalry takes time to circle — infantry must hold long enough',
+    'Fails completely if the enemy turns a unit to screen the rear',
+    'Requires good micro — split attention between front and flanking cavalry',
+  ],
+  counters: [
+    'Refused flank — enemy angles their line to protect the rear',
+    'Counter-cavalry positioned wide',
+    'Enemy breaking your spear line before cavalry arrives',
+  ],
+  goodAgainst: [
+    'Passive infantry blobs',
+    'Compact lines with exposed rear',
+    'Armies with no cavalry of their own',
+  ],
+  diagram: {
+    width: 680,
+    height: 460,
+    units: [
+      // Ally spear line (the anvil)
+      {
+        id: 'ally-yari-1',
+        x: 220,
+        y: 180,
+        width: 90,
+        height: 40,
+        type: 'yari-ashigaru',
+        faction: 'ally',
+        label: 'Yari Ashigaru',
+        role: 'hold the line',
+      },
+      {
+        id: 'ally-yari-2',
+        x: 315,
+        y: 180,
+        width: 90,
+        height: 40,
+        type: 'yari-ashigaru',
+        faction: 'ally',
+        label: 'Yari Ashigaru',
+        role: 'hold the line',
+      },
+      {
+        id: 'ally-yari-3',
+        x: 410,
+        y: 180,
+        width: 90,
+        height: 40,
+        type: 'yari-ashigaru',
+        faction: 'ally',
+        label: 'Yari Ashigaru',
+        role: 'hold the line',
+      },
+      // Ally archers behind
+      {
+        id: 'ally-bow-1',
+        x: 265,
+        y: 240,
+        width: 90,
+        height: 40,
+        type: 'bow-ashigaru',
+        faction: 'ally',
+        label: 'Bow Ashigaru',
+        role: 'soften the enemy',
+      },
+      {
+        id: 'ally-bow-2',
+        x: 360,
+        y: 240,
+        width: 90,
+        height: 40,
+        type: 'bow-ashigaru',
+        faction: 'ally',
+        label: 'Bow Ashigaru',
+        role: 'soften the enemy',
+      },
+      // General
+      {
+        id: 'ally-general',
+        x: 315,
+        y: 300,
+        width: 90,
+        height: 40,
+        type: 'general',
+        faction: 'ally',
+        label: 'General',
+        role: 'keep morale high',
+      },
+      // Cavalry (the hammers)
+      {
+        id: 'ally-cav-left',
+        x: 60,
+        y: 180,
+        width: 90,
+        height: 40,
+        type: 'cavalry',
+        faction: 'ally',
+        label: 'Cavalry',
+        role: 'left sweep',
+      },
+      {
+        id: 'ally-cav-right',
+        x: 560,
+        y: 180,
+        width: 90,
+        height: 40,
+        type: 'cavalry',
+        faction: 'ally',
+        label: 'Cavalry',
+        role: 'right sweep',
+      },
+      // Enemy front line
+      {
+        id: 'enemy-1',
+        x: 220,
+        y: 60,
+        width: 90,
+        height: 40,
+        type: 'enemy-generic',
+        faction: 'enemy',
+        label: 'Enemy Spear',
+      },
+      {
+        id: 'enemy-2',
+        x: 315,
+        y: 60,
+        width: 90,
+        height: 40,
+        type: 'enemy-generic',
+        faction: 'enemy',
+        label: 'Enemy Spear',
+      },
+      {
+        id: 'enemy-3',
+        x: 410,
+        y: 60,
+        width: 90,
+        height: 40,
+        type: 'enemy-generic',
+        faction: 'enemy',
+        label: 'Enemy Spear',
+      },
+      // Enemy rear (vulnerable)
+      {
+        id: 'enemy-archer',
+        x: 265,
+        y: 10,
+        width: 90,
+        height: 40,
+        type: 'enemy-generic',
+        faction: 'enemy',
+        label: 'Enemy Archers',
+      },
+      {
+        id: 'enemy-general',
+        x: 360,
+        y: 10,
+        width: 90,
+        height: 40,
+        type: 'enemy-generic',
+        faction: 'enemy',
+        label: 'Enemy General',
+      },
+    ],
+    arrows: [
+      // Spear advance
+      {
+        id: 'spear-advance',
+        type: 'move',
+        path: 'M265 178 L265 112',
+        label: 'Advance',
+      },
+      // Left cavalry sweep
+      {
+        id: 'cav-left-sweep',
+        type: 'sweep',
+        path: 'M105 178 Q40 80 200 20',
+        label: 'Sweep',
+        dashed: true,
+      },
+      // Right cavalry sweep
+      {
+        id: 'cav-right-sweep',
+        type: 'sweep',
+        path: 'M605 178 Q660 80 500 20',
+        label: 'Sweep',
+        dashed: true,
+      },
+    ],
+    labels: [
+      { id: 'anvil-label', x: 338, y: 160, text: 'THE ANVIL', fontSize: 11 },
+      { id: 'hammer-left', x: 105, y: 165, text: 'HAMMER', fontSize: 11 },
+      { id: 'hammer-right', x: 605, y: 165, text: 'HAMMER', fontSize: 11 },
+    ],
+    zones: [
+      {
+        id: 'kill-zone',
+        type: 'encirclement',
+        shape: 'ellipse',
+        props: { cx: 338, cy: 55, rx: 180, ry: 60 },
+        label: 'Kill zone',
+        opacity: 0.15,
+      },
+    ],
+  },
+  steps: [
+    {
+      number: 1,
+      title: 'Deploy the anvil',
+      description:
+        'Form your yari ashigaru into a solid line across the centre. Three units is ideal. Position your archers directly behind them and your general behind the archers. The front line must hold — everything else depends on it.',
+      tip: 'Lock your archers in skirmish mode off so they stay behind the spear line and do not charge forward.',
+      diagramHighlight: ['ally-yari-1', 'ally-yari-2', 'ally-yari-3', 'ally-bow-1', 'ally-bow-2', 'ally-general'],
+    },
+    {
+      number: 2,
+      title: 'Send cavalry wide before contact',
+      description:
+        'Move both cavalry units out to the flanks immediately — before your spear line reaches the enemy. They need to be circling while the enemy is still focused on your advancing infantry. Wide is better: hug the map edge to avoid enemy archers.',
+      warning: 'Do not charge cavalry into the enemy front. They will be killed. Send them wide, around the flanks.',
+      diagramHighlight: ['ally-cav-left', 'ally-cav-right'],
+    },
+    {
+      number: 3,
+      title: 'Make contact with the anvil',
+      description:
+        'Advance your spear line into the enemy front. Once they are locked in melee, the enemy cannot reposition easily. Your archers fire into the enemy line while it is pinned.',
+      tip: 'Use the attack-move command so your spear units automatically engage. Keep your general back — do not commit him yet.',
+      diagramHighlight: ['ally-yari-1', 'ally-yari-2', 'ally-yari-3', 'ally-bow-1', 'ally-bow-2'],
+    },
+    {
+      number: 4,
+      title: 'Crash the hammers into the rear',
+      description:
+        'Once your cavalry has fully circled and the enemy front is engaged, charge both cavalry units into the enemy rear — targeting their archers and general first. A cavalry charge into the rear of a unit that is already fighting causes immediate morale shock.',
+      warning: 'Both cavalry must hit simultaneously. If you charge one unit at a time, the enemy may turn to face.',
+      diagramHighlight: ['ally-cav-left', 'ally-cav-right', 'enemy-archer', 'enemy-general'],
+    },
+    {
+      number: 5,
+      title: 'Kill the general, trigger the rout',
+      description:
+        'Direct at least one cavalry unit to engage the enemy general. When the general dies, nearby units suffer severe morale penalties and the rout cascades across the entire army. Do not let routed units escape — pursuit cavalry are already in position.',
+      tip: 'Once the enemy routes, do not chase with everything. Keep your spear line in place in case of a counter-attack from a fresh enemy reserve.',
+      diagramHighlight: ['ally-cav-left', 'ally-cav-right', 'enemy-general'],
+    },
+  ],
+  tags: ['cavalry', 'encirclement', 'beginner', 'open field', 'classic'],
+  relatedTactics: ['double-envelopment', 'crescent-collapse', 'cavalry-blitz'],
+  author: 'built-in',
+  createdAt: '2026-05-07',
+}
+
+export default hammerAndAnvil

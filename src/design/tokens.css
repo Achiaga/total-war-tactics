@@ -1,0 +1,40 @@
+:root {
+  --color-background:      #1a1814;
+  --color-surface:         #242018;
+  --color-surface-raised:  #2e2a22;
+  --color-border:          #3d3830;
+  --color-border-strong:   #5c5448;
+  --color-text-primary:    #e8e0d0;
+  --color-text-secondary:  #9a9080;
+  --color-text-tertiary:   #5c5448;
+
+  --color-accent:          #c4943a;
+  --color-accent-muted:    #6b5020;
+
+  --color-attack:          #8b3030;
+  --color-attack-muted:    #3d1515;
+  --color-defence:         #2d5a3d;
+  --color-defence-muted:   #162a1e;
+  --color-ambush:          #4a4020;
+  --color-ambush-muted:    #252110;
+  --color-elite:           #3a2d5a;
+  --color-elite-muted:     #1e1830;
+  --color-historical:      #3a2820;
+  --color-historical-muted:#1e1510;
+
+  /* Fonts */
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-body: system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* Unit colours */
+  --unit-yari-ashigaru:    #4a90d9;
+  --unit-yari-samurai:     #2d6aaa;
+  --unit-bow-ashigaru:     #c4943a;
+  --unit-bow-samurai:      #a67820;
+  --unit-katana-samurai:   #8b3030;
+  --unit-cavalry:          #6b4ea0;
+  --unit-general:          #c4943a;
+  --unit-fire:             #d45a20;
+  --unit-matchlock:        #808080;
+  --unit-enemy:            #cc4444;
+}
